@@ -9,18 +9,18 @@
 metric,product_performance
 tool,run_metric
 question,product_performance
-receipt_id,rcp_6153e8b9636045da806abc8d2be35004
-receipt_hash,sha256:b377ab9b023e3ef7c6b99669992feb234c6dbe4bd693b2d3e6edc40a4cfcaf19
+receipt_id,rcp_66bea746b48f4415bdc47525f3d74044
+receipt_hash,sha256:571b5f3c9c8697ba4bef81134b20f9875c56b6ad359b0e70736348bfd79d594d
 result_hash,sha256:40e544574605ae969e46fea1da0dde8b7c548ef4660c9f9a3fef72e2449edfdb
-warehouse_build,a0bd7bb1-85af-4069-8ec9-40cecaf1b4cd
-built_at,2026-11-22T07:22:35.939961+01:00
-created_at,2026-11-22T06:22:41.171+00:00
+warehouse_build,5b8799a1-57a1-413a-9365-32678337918f
+built_at,2026-12-02T19:11:20.104466+01:00
+created_at,2026-12-02T18:11:25.868+00:00
 dataset_window,2010-12-29 .. 2014-01-28
 row_count,5
-elapsed_ms,464.7
+elapsed_ms,479.5
 sql,"SELECT product_key, product_number, product_name, category, subcategory, product_line, revenue, units_sold, orders, customers FROM gold.v_product_performance f ORDER BY revenue DESC, product_key ASC LIMIT %s"
 params,[5]
 caveat,"orders and customers are not additive across products (one order can hold several products, and one customer can buy several)."
 caveat,customers counts known customers only: guest checkouts are left out.
 caveat,Showing the top 5 products; there may be more.
-replay (model-free),python app\scripts\replay.py rcp_6153e8b9636045da806abc8d2be35004
+replay (model-free),python app\scripts\replay.py rcp_66bea746b48f4415bdc47525f3d74044
