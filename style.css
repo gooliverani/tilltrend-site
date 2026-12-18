@@ -395,6 +395,43 @@ header.site nav a.cta:hover { color: var(--btn-ink); background: var(--btn-hover
 .cta:hover { background: var(--btn-hover); color: var(--btn-ink) !important; }
 .cta:active { transform: translateY(1px); }
 .cta.big { font-size: 1.05rem; padding: 0.8rem 1.4rem; min-height: 48px; }
+/* On hold since 2026-12-18: the install button became a plain label. Not a link,
+   so it is drawn as an outline with no fill and no hover, and keeps the button's
+   box so the bar measures the same. */
+.cta.hold, .cta.hold:hover {
+  background: transparent;
+  color: var(--ink-2) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-2) 40%, transparent);
+  cursor: default;
+}
+.cta.hold:active { transform: none; }
+header.site nav .cta.hold { margin-left: 0.5rem; font-size: 0.95rem; font-weight: 520; padding: 0.45rem 0.7rem; }
+.closer .cta.hold { color: var(--night-head) !important; box-shadow: inset 0 0 0 1px rgba(241, 245, 242, 0.35); }
+.hold-notice {
+  margin: 0;
+  padding: 0.6rem var(--gutter);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 560;
+  line-height: 1.4;
+  color: var(--head);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--rule);
+}
+/* Home page with the cinematic hero running: the stage's maths (the Scroll hint,
+   the lockup's centre) assume the band starts right under the bar, so the notice
+   lies over the band's empty top instead of pushing it down (review finding,
+   2026-12-18). Below the stage (55), which has no background of its own, so it
+   still shows; the band is always the night ground, so night colours in both
+   themes. Without .cine-on the notice stays in the flow above the hero. Only
+   index.html sets .cine-on, so no :has() is needed, and none is used: engines
+   without it (Firefox <121, Safari <15.4) would drop the rule (review, same day). */
+.cine-on .hold-notice {
+  position: absolute; left: 0; right: 0; z-index: 1;
+  color: var(--night-head);
+  background: rgba(95, 184, 119, 0.12);
+  border-bottom-color: var(--night-rule);
+}
 .link-more {
   font-weight: 620;
   text-decoration: none;
@@ -415,7 +452,8 @@ header.site nav a.cta:hover { color: var(--btn-ink); background: var(--btn-hover
   content: "";
   width: 0.5rem; height: 0.5rem;
   border-radius: 50%;
-  background: var(--emerald);
+  /* grey since the hold (2026-12-18): green beside "On hold" read as live */
+  background: var(--ink-3);
 }
 
 /* ---- callout: one quiet tinted panel, never a stripe ---- */
@@ -819,6 +857,7 @@ main.home { max-width: none; padding: 0 0 0; }
     transition: transform 0.24s ease; }
   header.site nav a { font-size: 1.05rem; padding: 0.75rem 0.85rem; border-radius: 9px; }
   header.site nav a.cta { margin: 0.6rem 0 0; }
+  header.site nav .cta.hold { margin: 0.6rem 0 0; font-size: 1.05rem; padding: 0.75rem 0.85rem; border-radius: 9px; }
 
   .nav-scrim {
     display: block; position: fixed; inset: 0; z-index: 50;
